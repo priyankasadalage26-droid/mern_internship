@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunbeam Infotech - College Admission</title>
+
+    <style>
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fc;
+            color: #24364b;
+        }
+
+        /* Header */
+        header {
+            background-color: #15385f;
+            color: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background-color: #ffc83d;
+            color: #15385f;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .logo h2 {
+            font-size: 20px;
+        }
+
+        .logo p {
+            font-size: 10px;
+            color: #dce6f2;
+        }
+
+        /* Navigation */
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #ffc83d;
+        }
+
+        /* Welcome Section */
+        .hero {
+            height: 350px;
+            background:
+                linear-gradient(rgba(10, 35, 65, 0.75),
+                rgba(10, 35, 65, 0.75)),
+                url("https://images.unsplash.com/photo-1562774053-701939374585")
+                center/cover no-repeat;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .hero a {
+            background-color: #ffc83d;
+            color: #15385f;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .hero a:hover {
+            background-color: #f0b51e;
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 45px 7%;
+            text-align: center;
+        }
+
+        .courses h2 {
+            margin-bottom: 10px;
+            color: #15385f;
+        }
+
+        .section-description {
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .course-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .course-card {
+            background-color: white;
+            padding: 25px 20px;
+            width: 30%;
+            min-width: 230px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+            border-bottom: 3px solid #ffc83d;
+        }
+
+        .course-card .icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .course-card h3 {
+            color: #15385f;
+            margin-bottom: 12px;
+        }
+
+        .course-card p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Admission Section */
+        .admission {
+            background-color: #e9f0f8;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .admission h2 {
+            color: #15385f;
+            margin-bottom: 10px;
+        }
+
+        .admission p {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .admission-form {
+            background-color: white;
+            max-width: 550px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #15385f;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #15385f;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .submit-btn:hover {
+            background-color: #245581;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #15385f;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 20px;
+        }
+
+        footer h3 {
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .copyright {
+            border-top: 1px solid #496481;
+            margin-top: 15px;
+            padding-top: 15px;
+            font-size: 12px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .course-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header id="home">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+
+            <div>
+                <h2>Sunbeam Infotech</h2>
+                <p>Empowering Careers Through Technology</p>
+            </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#admission">Admission</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+    <!-- Welcome Section -->
+    <section class="hero">
+
+        <div>
+            <h1>Welcome to Sunbeam Infotech</h1>
+
+            <p>
+                Build your future with quality education,
+                expert faculty, industry-oriented training
+                and excellent career opportunities.
+            </p>
+
+            <a href="#admission">Apply for Admission</a>
+        </div>
+
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+
+        <h2>Our Courses</h2>
+
+        <p class="section-description">
+            Explore our professional training programs
+            and career-oriented courses.
+        </p>
+
+        <div class="course-container">
+
+            <div class="course-card">
+                <div class="icon">💻</div>
+
+                <h3>CDAC Courses</h3>
+
+                <p>
+                    Professional postgraduate diploma
+                    programs designed to develop advanced
+                    IT skills and prepare students for
+                    careers in the software industry.
+                </p>
+            </div>
+
+            <div class="course-card">
+                <div class="icon">🎓</div>
+
+                <h3>Internship Courses</h3>
+
+                <p>
+                    Gain practical industry experience
+                    through hands-on projects, technical
+                    training and real-world application
+                    development.
+                </p>
+            </div>
+
+            <div class="course-card">
+                <div class="icon">📊</div>
+
+                <h3>Modular Courses</h3>
+
+                <p>
+                    Learn specific technologies and
+                    programming skills through short-term,
+                    focused training programs designed
+                    for professional development.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Admission Enquiry Section -->
+    <section class="admission" id="admission">
+
+        <h2>Admission Enquiry</h2>
+
+        <p>
+            Fill out the form below to enquire about admissions.
+        </p>
+
+        <form class="admission-form" action="#" method="post">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="course">Select Course</label>
+
+                <select id="course" name="course" required>
+
+                    <option value="">-- Select a Course --</option>
+
+                    <option value="CDAC Courses">
+                        CDAC Courses
+                    </option>
+
+                    <option value="Internship Courses">
+                        Internship Courses
+                    </option>
+
+                    <option value="Modular Courses">
+                        Modular Courses
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+
+                <textarea
+                    id="address"
+                    name="address"
+                    rows="3"
+                    placeholder="Enter your address"
+                    required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Enquiry
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Footer Section -->
+    <footer id="contact">
+
+        <h3>Sunbeam Infotech</h3>
+
+        <p>
+            Address: Pune, Maharashtra, India<br>
+            Email: info@sunbeaminfo.in<br>
+            Phone: +91 20 2440 3695
+        </p>
+
+        <div class="copyright">
+            &copy; 2026 Sunbeam Infotech.
+            All Rights Reserved.
+        </div>
+
+    </footer>
+
+</body>
+</html>
